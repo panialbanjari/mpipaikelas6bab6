@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MPI - Mengaji Al-Qur'an Surah Al-A'la</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5.0.0/index.css">
+<style>
+:root{
+  --primary:#0F8B6E;
+  --primary-dark:#0A6B53;
+  --secondary:#F4B942;
+  --secondary-dark:#D99A1E;
+  --accent:#3A86FF;
+  --bg:#F8F5EC;
+  --bg-soft:#FFFDF7;
+  --dark:#1E3A5F;
+  --success:#22C55E;
+  --error:#EF4444;
+  --warning:#F59E0B;
+  --text:#1E3A5F;
+  --text-soft:#4B5563;
+  --shadow:0 8px 24px rgba(30,58,95,.12);
+  --shadow-lg:0 16px 40px rgba(30,58,95,.18);
+  --radius:20px;
+  --radius-sm:12px;
+  --transition:.3s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  min-height:100vh;
+  font-size:18px;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(15,139,110,.08) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(244,185,66,.08) 0%, transparent 50%);
+}
+.arabic{font-family:'Amiri',serif;direction:rtl;font-size:1.4em;line-height:2.2}
+h1,h2,h3,.display{font-family:'Fredoka',sans-serif;font-weight:500}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;min-height:100vh;animation:fadeIn .5s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes sparkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== COVER ===== */
+.cover{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0F8B6E 0%,#14A085 50%,#0F8B6E 100%);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  color:#fff;
+  text-align:center;
+}
+.cover::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(244,185,66,.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,.1) 0%, transparent 40%);
+}
+.pattern-bg{
+  position:absolute;inset:0;
+  opacity:.12;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(255,255,255,.3) 30px, rgba(255,255,255,.3) 31px),
+    repeating-linear-gradient(-45deg, transparent, transparent 30px, rgba(255,255,255,.3) 30px, rgba(255,255,255,.3) 31px);
+}
+.cover-content{position:relative;z-index:2;max-width:900px;width:100%}
+.cover-badge{
+  display:inline-block;
+  background:rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);
+  padding:10px 24px;
+  border-radius:50px;
+  font-size:16px;
+  margin-bottom:20px;
+  border:2px solid rgba(255,255,255,.3);
+  font-weight:600;
+  letter-spacing:1px;
+}
+.cover-illustration{
+  width:260px;height:260px;
+  margin:0 auto 24px;
+  animation:float 4s ease-in-out infinite;
+}
+.cover h1{
+  font-size:clamp(28px,5vw,54px);
+  line-height:1.2;
+  margin-bottom:12px;
+  text-shadow:0 4px 20px rgba(0,0,0,.2);
+  letter-spacing:-1px;
+}
+.cover .subtitle{
+  font-size:clamp(18px,2.5vw,26px);
+  margin-bottom:8px;
+  color:#FFF8DC;
+  font-weight:600;
+}
+.cover .chapter{
+  font-size:clamp(16px,2vw,20px);
+  margin-bottom:30px;
+  opacity:.95;
+  font-weight:500;
+}
+.cover-identity{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  margin-bottom:30px;
+}
+.identity-tag{
+  background:rgba(255,255,255,.15);
+  padding:8px 18px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:600;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);
+}
+.btn-mulai{
+  background:linear-gradient(135deg,#F4B942,#F59E0B);
+  color:var(--dark);
+  border:none;
+  padding:20px 60px;
+  font-size:clamp(20px,3vw,28px);
+  font-family:'Fredoka',sans-serif;
+  font-weight:500;
+  border-radius:50px;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(244,185,66,.4), 0 0 0 0 rgba(244,185,66,.5);
+  transition:var(--transition);
+  animation:pulse 2s infinite;
+  letter-spacing:2px;
+}
+.btn-mulai:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 15px 40px rgba(244,185,66,.6)}
+.btn-mulai:active{transform:translateY(0) scale(.98)}
+@keyframes pulse{
+  0%,100%{box-shadow:0 10px 30px rgba(244,185,66,.4), 0 0 0 0 rgba(244,185,66,.5)}
+  50%{box-shadow:0 10px 30px rgba(244,185,66,.4), 0 0 0 15px rgba(244,185,66,0)}
+}
+.cover-footer{
+  position:absolute;
+  bottom:20px;
+  left:0;right:0;
+  text-align:center;
+  font-size:14px;
+  opacity:.8;
+  z-index:2;
+}
+
+/* ===== NAVIGATION BAR ===== */
+.navbar{
+  position:sticky;
+  top:0;
+  background:rgba(255,253,247,.95);
+  backdrop-filter:blur(12px);
+  box-shadow:0 2px 20px rgba(0,0,0,.08);
+  z-index:100;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.nav-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Fredoka',sans-serif;
+  font-weight:500;
+  color:var(--primary);
+  font-size:18px;
+  cursor:pointer;
+}
+.nav-brand-icon{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  font-size:22px;
+}
+.nav-score{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:linear-gradient(135deg,var(--secondary),var(--secondary-dark));
+  padding:8px 16px;
+  border-radius:30px;
+  color:var(--dark);
+  font-weight:700;
+  font-size:16px;
+  box-shadow:0 4px 12px rgba(244,185,66,.3);
+}
+.menu-toggle{
+  display:none;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  width:44px;height:44px;
+  border-radius:12px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* ===== MAIN MENU ===== */
+.menu-page{padding:20px}
+.menu-header{
+  text-align:center;
+  padding:30px 20px 20px;
+}
+.menu-header h2{
+  font-size:clamp(26px,4vw,38px);
+  color:var(--primary);
+  margin-bottom:8px;
+}
+.menu-header p{color:var(--text-soft);font-size:18px}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  max-width:1200px;
+  margin:20px auto;
+  padding:0 20px;
+}
+.menu-card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:28px 24px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:var(--transition);
+  border:3px solid transparent;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+}
+.menu-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+}
+.menu-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.menu-card:active{transform:translateY(-2px)}
+.menu-icon{
+  width:80px;height:80px;
+  margin:0 auto 16px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;
+  box-shadow:0 8px 20px rgba(15,139,110,.25);
+}
+.menu-card:nth-child(2) .menu-icon{background:linear-gradient(135deg,var(--secondary),var(--secondary-dark));box-shadow:0 8px 20px rgba(244,185,66,.3)}
+.menu-card:nth-child(3) .menu-icon{background:linear-gradient(135deg,var(--accent),#2563EB);box-shadow:0 8px 20px rgba(58,134,255,.3)}
+.menu-card:nth-child(4) .menu-icon{background:linear-gradient(135deg,#EC4899,#BE185D);box-shadow:0 8px 20px rgba(236,72,153,.3)}
+.menu-card:nth-child(5) .menu-icon{background:linear-gradient(135deg,#8B5CF6,#6D28D9);box-shadow:0 8px 20px rgba(139,92,246,.3)}
+.menu-card:nth-child(6) .menu-icon{background:linear-gradient(135deg,#EF4444,#B91C1C);box-shadow:0 8px 20px rgba(239,68,68,.3)}
+.menu-card:nth-child(7) .menu-icon{background:linear-gradient(135deg,#F59E0B,#D97706);box-shadow:0 8px 20px rgba(245,158,11,.3)}
+.menu-card:nth-child(8) .menu-icon{background:linear-gradient(135deg,#14B8A6,#0F766E);box-shadow:0 8px 20px rgba(20,184,166,.3)}
+.menu-card:nth-child(9) .menu-icon{background:linear-gradient(135deg,#6366F1,#4338CA);box-shadow:0 8px 20px rgba(99,102,241,.3)}
+.menu-card h3{
+  font-size:22px;
+  color:var(--dark);
+  margin-bottom:6px;
+}
+.menu-card p{font-size:15px;color:var(--text-soft)}
+
+/* ===== CONTENT SECTIONS ===== */
+.content-wrap{
+  max-width:1100px;
+  margin:0 auto;
+  padding:30px 20px 100px;
+}
+.section-header{
+  text-align:center;
+  margin-bottom:30px;
+}
+.section-tag{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  padding:6px 18px;
+  border-radius:20px;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+.section-header h2{
+  font-size:clamp(24px,4vw,36px);
+  color:var(--dark);
+  margin-bottom:10px;
+}
+.section-header p{color:var(--text-soft);font-size:18px;max-width:700px;margin:0 auto}
+
+/* ===== MASCOT ===== */
+.mascot-box{
+  display:flex;
+  gap:16px;
+  background:linear-gradient(135deg,#E8F5F1,#FFF9E6);
+  border-radius:var(--radius);
+  padding:20px;
+  margin:20px 0;
+  border-left:6px solid var(--primary);
+  align-items:flex-start;
+  box-shadow:var(--shadow);
+}
+.mascot-svg{
+  width:80px;height:80px;
+  flex-shrink:0;
+  animation:float 3s ease-in-out infinite;
+}
+.mascot-text{flex:1}
+.mascot-text .label{
+  font-family:'Fredoka',sans-serif;
+  color:var(--primary);
+  font-weight:500;
+  font-size:16px;
+  margin-bottom:4px;
+}
+.mascot-text p{font-size:17px;color:var(--dark)}
+
+/* ===== CARDS ===== */
+.info-card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+  border:2px solid #F0F0F0;
+}
+.info-card h3{
+  color:var(--primary);
+  margin-bottom:12px;
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.info-card ul{padding-left:24px}
+.info-card li{margin-bottom:8px}
+
+.ayat-card{
+  background:linear-gradient(135deg,#F0FAF6,#FFFBEB);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  margin:20px 0;
+  text-align:center;
+  border:2px solid rgba(15,139,110,.15);
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.ayat-card::before{
+  content:'';
+  position:absolute;
+  top:-30px;right:-30px;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(244,185,66,.2),transparent);
+  border-radius:50%;
+}
+.ayat-number{
+  display:inline-block;
+  background:var(--primary);
+  color:#fff;
+  width:40px;height:40px;
+  border-radius:50%;
+  line-height:40px;
+  font-weight:700;
+  margin-bottom:12px;
+  font-family:'Fredoka',sans-serif;
+}
+.ayat-arabic{
+  font-family:'Amiri',serif;
+  font-size:clamp(28px,4vw,42px);
+  line-height:2;
+  color:var(--dark);
+  direction:rtl;
+  margin:16px 0;
+  font-weight:400;
+}
+.ayat-translation{
+  font-style:italic;
+  color:var(--text-soft);
+  font-size:17px;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed rgba(0,0,0,.1);
+}
+
+/* ===== TABS ===== */
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+  background:#fff;
+  padding:8px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.tab-btn{
+  flex:1;
+  min-width:120px;
+  padding:12px 16px;
+  background:transparent;
+  border:none;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  font-family:'Fredoka',sans-serif;
+  font-size:16px;
+  color:var(--text-soft);
+  transition:var(--transition);
+  font-weight:500;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  box-shadow:0 4px 12px rgba(15,139,110,.3);
+}
+.tab-content{display:none;animation:fadeIn .4s ease}
+.tab-content.active{display:block}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:14px 28px;
+  border-radius:50px;
+  border:none;
+  font-family:'Fredoka',sans-serif;
+  font-size:17px;
+  font-weight:500;
+  cursor:pointer;
+  transition:var(--transition);
+  min-height:50px;
+}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 6px 16px rgba(15,139,110,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,139,110,.4)}
+.btn-secondary{background:linear-gradient(135deg,var(--secondary),var(--secondary-dark));color:var(--dark);box-shadow:0 6px 16px rgba(244,185,66,.3)}
+.btn-secondary:hover{transform:translateY(-2px)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),#2563EB);color:#fff;box-shadow:0 6px 16px rgba(58,134,255,.3)}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ===== QUIZ ===== */
+.quiz-container{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+}
+.quiz-progress{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  font-weight:600;
+  color:var(--text-soft);
+}
+.progress-bar{
+  height:12px;
+  background:#E5E7EB;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  border-radius:10px;
+  transition:width .4s ease;
+}
+.quiz-question{
+  font-size:20px;
+  font-weight:600;
+  color:var(--dark);
+  margin-bottom:20px;
+  line-height:1.5;
+}
+.quiz-options{display:flex;flex-direction:column;gap:12px}
+.quiz-option{
+  background:#F9FAFB;
+  border:2px solid #E5E7EB;
+  border-radius:var(--radius-sm);
+  padding:16px 20px;
+  cursor:pointer;
+  transition:var(--transition);
+  text-align:left;
+  font-size:17px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:56px;
+}
+.quiz-option:hover{border-color:var(--primary);background:#F0FAF6}
+.quiz-option .opt-letter{
+  width:36px;height:36px;
+  background:#fff;
+  border:2px solid #E5E7EB;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+  color:var(--primary);
+  flex-shrink:0;
+  font-family:'Fredoka',sans-serif;
+}
+.quiz-option.selected{border-color:var(--accent);background:#EFF6FF}
+.quiz-option.selected .opt-letter{background:var(--accent);color:#fff;border-color:var(--accent)}
+.quiz-option.correct{border-color:var(--success);background:#F0FDF4;animation:bounce .5s}
+.quiz-option.correct .opt-letter{background:var(--success);color:#fff;border-color:var(--success)}
+.quiz-option.wrong{border-color:var(--error);background:#FEF2F2;animation:shake .5s}
+.quiz-option.wrong .opt-letter{background:var(--error);color:#fff;border-color:var(--error)}
+.quiz-feedback{
+  margin-top:20px;
+  padding:16px 20px;
+  border-radius:var(--radius-sm);
+  font-size:17px;
+  display:none;
+}
+.quiz-feedback.show{display:block;animation:slideUp .4s ease}
+.quiz-feedback.correct{background:#F0FDF4;color:#166534;border-left:5px solid var(--success)}
+.quiz-feedback.wrong{background:#FEF2F2;color:#991B1B;border-left:5px solid var(--error)}
+
+/* ===== MATCHING GAME ===== */
+.matching-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin:20px 0;
+}
+.matching-col h4{
+  text-align:center;
+  color:var(--primary);
+  margin-bottom:12px;
+  font-size:18px;
+}
+.matching-item{
+  background:#fff;
+  border:3px solid #E5E7EB;
+  border-radius:var(--radius-sm);
+  padding:14px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:var(--transition);
+  text-align:center;
+  min-height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+}
+.matching-item:hover{border-color:var(--primary)}
+.matching-item.selected{border-color:var(--accent);background:#EFF6FF;box-shadow:0 4px 12px rgba(58,134,255,.2)}
+.matching-item.matched{border-color:var(--success);background:#F0FDF4;opacity:.7;cursor:default}
+.matching-item.wrong{animation:shake .4s;border-color:var(--error)}
+.matching-item .arabic{font-size:22px}
+
+/* ===== PUZZLE GAME ===== */
+.puzzle-container{
+  background:linear-gradient(135deg,#F0FAF6,#FFFBEB);
+  border-radius:var(--radius);
+  padding:24px;
+  margin:20px 0;
+  min-height:200px;
+}
+.puzzle-pieces{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:20px;
+}
+.puzzle-piece{
+  background:#fff;
+  border:2px solid var(--primary);
+  border-radius:12px;
+  padding:10px 16px;
+  cursor:grab;
+  font-family:'Amiri',serif;
+  font-size:22px;
+  direction:rtl;
+  user-select:none;
+  transition:var(--transition);
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+.puzzle-piece:active{cursor:grabbing;transform:scale(1.05)}
+.puzzle-piece.placed{opacity:.4;cursor:default}
+.puzzle-dropzone{
+  background:#fff;
+  border:3px dashed var(--primary);
+  border-radius:var(--radius);
+  padding:20px;
+  min-height:100px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  align-items:center;
+  direction:rtl;
+}
+.puzzle-dropzone .puzzle-piece{cursor:default}
+.puzzle-dropzone.drag-over{background:#F0FAF6;border-style:solid}
+
+/* ===== RESULTS ===== */
+.result-card{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  border-radius:var(--radius);
+  padding:40px 30px;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  margin:20px 0;
+  position:relative;
+  overflow:hidden;
+}
+.result-card::before{
+  content:'';
+  position:absolute;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle,rgba(244,185,66,.2),transparent 60%);
+}
+.result-score{
+  font-size:clamp(60px,10vw,100px);
+  font-family:'Fredoka',sans-serif;
+  font-weight:500;
+  line-height:1;
+  margin:20px 0;
+  position:relative;
+}
+.result-badge{
+  display:inline-block;
+  background:var(--secondary);
+  color:var(--dark);
+  padding:10px 30px;
+  border-radius:50px;
+  font-family:'Fredoka',sans-serif;
+  font-size:22px;
+  font-weight:500;
+  margin:16px 0;
+  box-shadow:0 6px 16px rgba(244,185,66,.4);
+}
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:16px;
+  margin:24px 0;
+  position:relative;
+}
+.stat-item{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(10px);
+  padding:16px;
+  border-radius:var(--radius-sm);
+  border:1px solid rgba(255,255,255,.2);
+}
+.stat-value{font-size:28px;font-family:'Fredoka',sans-serif;font-weight:500}
+.stat-label{font-size:14px;opacity:.9}
+
+/* ===== REFLECTION ===== */
+.reflection-card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:24px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+.reflection-question{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:16px;
+  color:var(--dark);
+}
+.emoji-group{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.emoji-btn{
+  width:80px;height:80px;
+  border:3px solid #E5E7EB;
+  background:#fff;
+  border-radius:var(--radius-sm);
+  font-size:40px;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.emoji-btn:hover{border-color:var(--primary);transform:scale(1.1)}
+.emoji-btn.selected{border-color:var(--primary);background:#F0FAF6;transform:scale(1.1)}
+.star-group{display:flex;gap:8px;justify-content:center}
+.star-btn{
+  font-size:40px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  color:#E5E7EB;
+  transition:var(--transition);
+}
+.star-btn.active{color:var(--secondary);transform:scale(1.1)}
+.reflection-input{
+  width:100%;
+  padding:14px 18px;
+  border:2px solid #E5E7EB;
+  border-radius:var(--radius-sm);
+  font-family:inherit;
+  font-size:16px;
+  resize:vertical;
+  min-height:80px;
+  transition:var(--transition);
+}
+.reflection-input:focus{outline:none;border-color:var(--primary)}
+
+/* ===== NAV BUTTONS ===== */
+.page-nav{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:rgba(255,253,247,.95);
+  backdrop-filter:blur(12px);
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:0 -4px 20px rgba(0,0,0,.08);
+  z-index:99;
+}
+.page-nav .btn{flex:1;max-width:200px}
+
+/* ===== MODAL ===== */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  animation:fadeIn .3s ease;
+}
+.modal.show{display:flex}
+.modal-content{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:30px;
+  max-width:500px;
+  width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  animation:pop .4s ease;
+}
+.modal-content h3{color:var(--primary);margin-bottom:12px;font-size:24px}
+
+/* ===== VIDEO ===== */
+.video-container{
+  position:relative;
+  padding-bottom:56.25%;
+  height:0;
+  overflow:hidden;
+  border-radius:var(--radius);
+  margin:20px 0;
+  box-shadow:var(--shadow-lg);
+}
+.video-container iframe{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  border:0;
+  border-radius:var(--radius);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){
+  body{font-size:16px}
+  .menu-toggle{display:block}
+  .navbar{padding:10px 14px}
+  .nav-brand{font-size:15px}
+  .nav-brand-icon{width:36px;height:36px;font-size:18px}
+  .menu-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:0 14px}
+  .menu-card{padding:20px 16px}
+  .menu-icon{width:60px;height:60px;font-size:30px;border-radius:18px}
+  .menu-card h3{font-size:17px}
+  .menu-card p{font-size:13px}
+  .content-wrap{padding:20px 14px 100px}
+  .info-card{padding:18px}
+  .mascot-box{padding:16px;gap:12px}
+  .mascot-svg{width:60px;height:60px}
+  .matching-container{grid-template-columns:1fr}
+  .tabs{flex-direction:column}
+  .tab-btn{min-width:100%}
+  .quiz-container{padding:20px}
+  .result-card{padding:30px 20px}
+  .cover-illustration{width:200px;height:200px}
+  .btn{padding:12px 20px;font-size:16px;min-height:48px}
+}
+@media (max-width:480px){
+  .menu-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .menu-card p{display:none}
+  .emoji-btn{width:60px;height:60px;font-size:32px}
+  .star-btn{font-size:32px}
+}
+@media (min-width:1400px){
+  body{font-size:20px}
+}
+
+/* ===== UTILITIES ===== */
+.text-center{text-align:center}
+.mt-2{margin-top:16px}
+.mt-3{margin-top:24px}
+.mb-2{margin-bottom:16px}
+.mb-3{margin-bottom:24px}
+.hidden{display:none!important}
+.flex-center{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.gap-2{gap:12px}
+.confetti{position:fixed;pointer-events:none;z-index:9999}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="page active" id="page-cover">
+  <div class="cover">
+    <div class="pattern-bg"></div>
+    <div class="cover-content">
+      <div class="cover-badge">📖 MEDIA PEMBELAJARAN INTERAKTIF</div>
+      
+      <div class="cover-illustration">
+        <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background circle -->
+          <circle cx="130" cy="130" r="120" fill="#FFF9E6" opacity=".9"/>
+          <!-- Mosque silhouette -->
+          <path d="M 40 180 L 40 150 Q 40 130 60 130 L 60 120 Q 60 105 75 105 Q 90 105 90 120 L 90 130 L 170 130 L 170 120 Q 170 105 185 105 Q 200 105 200 120 L 200 130 Q 220 130 220 150 L 220 180 Z" fill="#0A6B53" opacity=".3"/>
+          <!-- Dome -->
+          <circle cx="130" cy="90" r="18" fill="#F4B942"/>
+          <rect x="128" y="60" width="4" height="15" fill="#F4B942"/>
+          <circle cx="130" cy="58" r="4" fill="#F4B942"/>
+          <!-- Stars -->
+          <g fill="#F4B942">
+            <circle cx="50" cy="60" r="3"/>
+            <circle cx="210" cy="70" r="3"/>
+            <circle cx="40" cy="100" r="2"/>
+            <circle cx="220" cy="110" r="2"/>
+          </g>
+          <!-- Open Quran -->
+          <path d="M 80 200 Q 80 190 90 190 L 130 190 L 170 190 Q 180 190 180 200 L 180 220 Q 180 225 170 225 L 90 225 Q 80 225 80 220 Z" fill="#FFF" stroke="#0A6B53" stroke-width="2"/>
+          <line x1="130" y1="190" x2="130" y2="225" stroke="#0A6B53" stroke-width="1.5"/>
+          <!-- Arabic lines on quran -->
+          <g stroke="#0A6B53" stroke-width="1" opacity=".6">
+            <line x1="90" y1="200" x2="125" y2="200"/>
+            <line x1="90" y1="208" x2="125" y2="208"/>
+            <line x1="90" y1="216" x2="125" y2="216"/>
+            <line x1="135" y1="200" x2="170" y2="200"/>
+            <line x1="135" y1="208" x2="170" y2="208"/>
+            <line x1="135" y1="216" x2="170" y2="216"/>
+          </g>
+          <!-- Boy character -->
+          <circle cx="100" cy="150" r="18" fill="#FDBF60"/>
+          <path d="M 85 140 Q 85 130 100 130 Q 115 130 115 140 L 115 145 L 85 145 Z" fill="#0F8B6E"/>
+          <circle cx="94" cy="152" r="2" fill="#1E3A5F"/>
+          <circle cx="106" cy="152" r="2" fill="#1E3A5F"/>
+          <path d="M 94 160 Q 100 164 106 160" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Girl character -->
+          <circle cx="160" cy="150" r="18" fill="#FDBF60"/>
+          <path d="M 142 140 Q 142 128 160 128 Q 178 128 178 140 L 178 165 L 142 165 Z" fill="#EC4899"/>
+          <circle cx="154" cy="152" r="2" fill="#1E3A5F"/>
+          <circle cx="166" cy="152" r="2" fill="#1E3A5F"/>
+          <path d="M 154 160 Q 160 164 166 160" stroke="#1E3A5F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1>Mengaji Al-Qur'an<br>Surah Al-A'la</h1>
+      <div class="subtitle">✨ Membaca • Menulis • Memahami • Menghafal ✨</div>
+      <div class="chapter">Pendidikan Agama Islam & Budi Pekerti • Kelas VI SD</div>
+      
+      <div class="cover-identity">
+        <div class="identity-tag">📚 Fase C</div>
+        <div class="identity-tag">👨‍🏫 Bab 6</div>
+        <div class="identity-tag">✍️ Abu Rahmi</div>
+      </div>
+
+      <button class="btn-mulai" onclick="showPage('page-menu')">🚀 MULAI BELAJAR</button>
+    </div>
+    <div class="cover-footer">© 2026 • Dibuat dengan ❤️ oleh Abu Rahmi</div>
+  </div>
+</div>
+
+<!-- ============ MENU UTAMA ============ -->
+<div class="page" id="page-menu">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">📖</div>
+      <span>Al-A'la Interactive</span>
+    </div>
+    <div class="nav-score">⭐ <span id="total-score">0</span></div>
+  </nav>
+
+  <div class="menu-page">
+    <div class="menu-header">
+      <h2>🌟 Selamat Datang! 🌟</h2>
+      <p>Ayo belajar Surah Al-A'la dengan seru dan menyenangkan!</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card" onclick="showPage('page-beranda')">
+        <div class="menu-icon">🏠</div>
+        <h3>Beranda</h3>
+        <p>Pengenalan & Apersepsi</p>
+      </div>
+      <div class="menu-card" onclick="showPage('page-materi')">
+        <div class="menu-icon">📖</div>
+        <h3>Materi</h3>
+        <p>Isi Pembelajaran</p>
+      </div>
+      <div class="menu-card" onclick="showPage('page-aktivitas')">
+        <div class="menu-icon">🎯</div>
+        <h3>Aktivitas</h3>
+        <p>Latihan Interaktif</p>
+      </div>
+      <div class="menu-card" onclick="showPage('page-game')">
+        <div class="menu-icon">🎮</div>
+        <h3>Game</h3>
+        <p>Permainan Edukatif</p>
+      </div>
+      <div class="menu-card" onclick="showPage('page-latihan')">
+        <div class="menu-icon">📝</div>
+        <h3>Latihan</h3>
+        <p>Uji Pemahaman</p>
+      </div>
+      <div class="menu-card" onclick="showPage('page-kuis')">
+        <div class="menu-icon">❓</div>
+        <h3>Kuis</h3>
+        <p>Evaluasi Akhir</p>
+      </div>
+      <div class="menu-card" onclick="showPage('page-hasil')">
+        <div class="menu-icon">🏆</div>
+        <h3>Hasil</h3>
+        <p>Skor & Pencapaian</p>
+      </div>
+      <div class="menu-card" onclick="showPage('page-refleksi')">
+        <div class="menu-icon">💭</div>
+        <h3>Refleksi</h3>
+        <p>Renungan Belajar</p>
+      </div>
+      <div class="menu-card" onclick="showPage('page-petunjuk')">
+        <div class="menu-icon">📋</div>
+        <h3>Petunjuk</h3>
+        <p>Cara Menggunakan</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BERANDA ============ -->
+<div class="page" id="page-beranda">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">🏠</div>
+      <span>Beranda</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">APERSEPSI</div>
+      <h2>🌙 Pernahkah Kamu...?</h2>
+      <p>Mari kita mulai petualangan belajar yang menyenangkan!</p>
+    </div>
+
+    <div class="mascot-box">
+      <svg class="mascot-svg" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#F0FAF6"/>
+        <circle cx="50" cy="50" r="30" fill="#FDBF60"/>
+        <path d="M 25 40 Q 25 25 50 25 Q 75 25 75 40 L 75 45 L 25 45 Z" fill="#0F8B6E"/>
+        <circle cx="42" cy="52" r="3" fill="#1E3A5F"/>
+        <circle cx="58" cy="52" r="3" fill="#1E3A5F"/>
+        <path d="M 40 62 Q 50 68 60 62" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="35" cy="58" r="3" fill="#EC4899" opacity=".5"/>
+        <circle cx="65" cy="58" r="3" fill="#EC4899" opacity=".5"/>
+      </svg>
+      <div class="mascot-text">
+        <div class="label">👋 Rahmi berkata:</div>
+        <p><strong>"Assalamu'alaikum, teman-teman!"</strong> Pernahkah kalian mendengar imam membaca surah yang panjangnya sedang saat salat Jumat atau salat Idul Fitri? Nah, surah itu adalah <strong>Surah Al-A'la</strong>! Yuk, kita pelajari bersama-sama! 🌟</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>🤔 Pertanyaan Pemantik</h3>
+      <ul>
+        <li>Apa arti kata <strong>"Al-A'la"</strong> menurut kalian?</li>
+        <li>Mengapa Rasulullah ﷺ sering membaca surah ini saat salat?</li>
+        <li>Apa pesan penting yang terkandung dalam Surah Al-A'la?</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>🎯 Tujuan Pembelajaran</h3>
+      <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+      <ul>
+        <li>📖 Membaca Q.S. Al-A'la dengan baik dan benar</li>
+        <li>✍️ Menulis Q.S. Al-A'la dengan benar dan rapi</li>
+        <li>💡 Menjelaskan pesan-pesan pokok Q.S. Al-A'la</li>
+        <li>🧠 Menghafal Q.S. Al-A'la dengan lancar</li>
+        <li>🕌 Mensucikan nama Allah dengan mengagungkan sifat-Nya</li>
+        <li>📚 Menunjukkan kebiasaan membaca Al-Qur'an</li>
+        <li>🙏 Menunjukkan sikap taat dalam melaksanakan salat</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>🎬 Video Pembelajaran</h3>
+      <p class="mb-2">Tonton video berikut untuk menambah pemahamanmu:</p>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/mUkNdaG8NBM" title="Video Pembelajaran Surah Al-A'la" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-outline" onclick="showPage('page-menu')">🏠 Menu Utama</button>
+      <button class="btn btn-primary" onclick="showPage('page-materi')">Lanjut ke Materi ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MATERI ============ -->
+<div class="page" id="page-materi">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">📖</div>
+      <span>Materi</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">MATERI INTI</div>
+      <h2>📖 Mengaji Surah Al-A'la</h2>
+      <p>Belajar membaca, menulis, memahami, dan menghafal Surah Al-A'la</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('tab-a',this)">📖 A. Membaca</button>
+      <button class="tab-btn" onclick="showTab('tab-b',this)">✍️ B. Menulis</button>
+      <button class="tab-btn" onclick="showTab('tab-c',this)">💡 C. Pesan Pokok</button>
+      <button class="tab-btn" onclick="showTab('tab-d',this)">🧠 D. Menghafal</button>
+    </div>
+
+    <!-- TAB A: MEMBACA -->
+    <div class="tab-content active" id="tab-a">
+      <div class="info-card">
+        <h3>📚 Mengenal Surah Al-A'la</h3>
+        <ul>
+          <li><strong>Urutan:</strong> Surah ke-87 dalam Al-Qur'an</li>
+          <li><strong>Jumlah Ayat:</strong> 19 ayat</li>
+          <li><strong>Golongan:</strong> Makiyah</li>
+          <li><strong>Arti Nama:</strong> "Yang Paling Tinggi"</li>
+          <li><strong>Nama Lain:</strong> Sabbihisma Rabbikal A'la</li>
+        </ul>
+      </div>
+
+      <div class="mascot-box">
+        <svg class="mascot-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#F0FAF6"/>
+          <circle cx="50" cy="50" r="30" fill="#FDBF60"/>
+          <path d="M 25 40 Q 25 25 50 25 Q 75 25 75 40 L 75 45 L 25 45 Z" fill="#0F8B6E"/>
+          <circle cx="42" cy="52" r="3" fill="#1E3A5F"/>
+          <circle cx="58" cy="52" r="3" fill="#1E3A5F"/>
+          <path d="M 40 62 Q 50 68 60 62" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="mascot-text">
+          <div class="label">💡 Tahukah Kamu?</div>
+          <p>Surah Al-A'la adalah surah yang paling <strong>disukai</strong> dan <strong>sering dibaca</strong> oleh Rasulullah ﷺ pada rakaat pertama salat Jumat, salat Hari Raya, dan salat Witir!</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>⚠️ Kesalahan yang Harus Dihindari</h3>
+        <p><strong>1.</strong> Tidak boleh menambah huruf hamzah saat berhenti di akhir ayat.</p>
+        <p><strong>2.</strong> Perhatikan <em>makharijul huruf</em> (tempat keluarnya huruf), misalnya membedakan huruf <span class="arabic">ث</span> dengan <span class="arabic">س</span> atau <span class="arabic">ش</span>.</p>
+        <p><strong>3.</strong> Perhatikan tanda tasydid pada ayat ke-18: <span class="arabic">ٱلْأَوْلَىٰ</span></p>
+      </div>
+
+      <div class="info-card">
+        <h3>🔤 Makharijul Huruf Penting</h3>
+        <p>Kesalahan melafalkan huruf dapat mengubah arti ayat:</p>
+        <ul>
+          <li><span class="arabic">فَهَدَىٰ</span> (lalu memberi petunjuk) ≠ <span class="arabic">فَحَدَىٰ</span> (lalu mendorong)</li>
+          <li><span class="arabic">أَخْرَجَ</span> (mengeluarkan) ≠ <span class="arabic">أَحْرَجَ</span> (menyusahkan)</li>
+          <li><span class="arabic">ٱلْأَحْوَى</span> (kehitam-hitaman) ≠ <span class="arabic">ٱلْأَهْوَى</span> (jatuh)</li>
+          <li><span class="arabic">ٱلْخَفِيَّ</span> (tersembunyi) ≠ <span class="arabic">ٱلْحَفِيَّ</span> (tidak beralas kaki)</li>
+        </ul>
+      </div>
+
+      <h3 style="color:var(--primary);margin:24px 0 16px;font-size:22px">📜 Bacaan Surah Al-A'la (Ayat 1-10)</h3>
+      <div id="ayat-list-1"></div>
+
+      <h3 style="color:var(--primary);margin:24px 0 16px;font-size:22px">📜 Bacaan Surah Al-A'la (Ayat 11-19)</h3>
+      <div id="ayat-list-2"></div>
+    </div>
+
+    <!-- TAB B: MENULIS -->
+    <div class="tab-content" id="tab-b">
+      <div class="mascot-box">
+        <svg class="mascot-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#F0FAF6"/>
+          <circle cx="50" cy="50" r="30" fill="#FDBF60"/>
+          <path d="M 25 40 Q 25 25 50 25 Q 75 25 75 40 L 75 45 L 25 45 Z" fill="#0F8B6E"/>
+          <circle cx="42" cy="52" r="3" fill="#1E3A5F"/>
+          <circle cx="58" cy="52" r="3" fill="#1E3A5F"/>
+          <path d="M 40 62 Q 50 68 60 62" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="mascot-text">
+          <div class="label">✍️ Tips Menulis Arab</div>
+          <p>Menulis tulisan Arab dimulai dari <strong>sebelah kanan ke kiri</strong>. Perhatikan bentuk huruf serta penempatan harakat yang tepat!</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>📝 Aturan Menulis Arab</h3>
+        <ul>
+          <li>✏️ Arah tulisan: <strong>dari kanan ke kiri</strong></li>
+          <li>📏 Perhatikan bentuk huruf yang naik, turun, dan mendatar</li>
+          <li>🎯 Letakkan harakat (tanda baca) di posisi yang benar</li>
+          <li>🌟 Tulis dengan rapi dan konsisten</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>🎯 Aktivitas Menulis</h3>
+        <p>Salinlah Surah Al-A'la di buku tulismu dengan memperhatikan:</p>
+        <ul>
+          <li>Bentuk setiap huruf</li>
+          <li>Penempatan harakat (fathah, kasrah, dhammah)</li>
+          <li>Tanda tasydid, sukun, dan mad</li>
+          <li>Kerapian dan keindahan tulisan</li>
+        </ul>
+        <p class="mt-2" style="color:var(--primary);font-weight:600">✍️ Awali dengan membaca basmalah sebelum menulis!</p>
+      </div>
+    </div>
+
+    <!-- TAB C: PESAN POKOK -->
+    <div class="tab-content" id="tab-c">
+      <div class="mascot-box">
+        <svg class="mascot-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#F0FAF6"/>
+          <circle cx="50" cy="50" r="30" fill="#FDBF60"/>
+          <path d="M 25 40 Q 25 25 50 25 Q 75 25 75 40 L 75 45 L 25 45 Z" fill="#0F8B6E"/>
+          <circle cx="42" cy="52" r="3" fill="#1E3A5F"/>
+          <circle cx="58" cy="52" r="3" fill="#1E3A5F"/>
+          <path d="M 40 62 Q 50 68 60 62" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="mascot-text">
+          <div class="label">💡 Pesan Penting</div>
+          <p>Al-Qur'an bukan hanya untuk dibaca, tetapi juga untuk <strong>diamalkan</strong> dalam kehidupan sehari-hari! Mari kita pahami pesan-pesan pokok Surah Al-A'la.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🌟 1. Perintah Bertasbih</h3>
+        <p>Allah Swt. memerintahkan kita untuk <strong>bertasbih dan berzikir</strong> menyucikan nama-Nya yang Maha Tinggi. Hal ini dijelaskan pada ayat pertama.</p>
+        <p class="mt-2"><strong>Lafal zikir:</strong> tasbih, tahmid, tahlil, takbir, istirja', hauqalah.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🌍 2. Kesempurnaan Ciptaan Allah</h3>
+        <p>Allah Swt. menciptakan alam semesta dengan sempurna sebagai karunia bagi makhluk. Dia juga menurunkan <strong>Al-Qur'an sebagai petunjuk</strong> bagi manusia untuk meraih kebahagiaan dunia dan akhirat.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>📢 3. Perintah Berdakwah</h3>
+        <p>Perintah saling memberikan peringatan untuk berbuat kebaikan disebut <strong>"amar makruf nahi mungkar"</strong>. Orang yang beruntung adalah yang mau menerima peringatan.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>⚖️ 4. Larangan Mementingkan Dunia</h3>
+        <p>Kita dilarang terlalu mementingkan kehidupan dunia. Seharusnya kita <strong>menjadikan dunia sebagai sarana</strong> untuk meraih kebahagiaan akhirat yang lebih baik dan kekal.</p>
+        <p class="mt-2" style="color:var(--primary);font-weight:600">💎 "Kejayaan akhirat lebih baik dan lebih kekal."</p>
+      </div>
+    </div>
+
+    <!-- TAB D: MENGHAFAL -->
+    <div class="tab-content" id="tab-d">
+      <div class="mascot-box">
+        <svg class="mascot-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="#F0FAF6"/>
+          <circle cx="50" cy="50" r="30" fill="#FDBF60"/>
+          <path d="M 25 40 Q 25 25 50 25 Q 75 25 75 40 L 75 45 L 25 45 Z" fill="#0F8B6E"/>
+          <circle cx="42" cy="52" r="3" fill="#1E3A5F"/>
+          <circle cx="58" cy="52" r="3" fill="#1E3A5F"/>
+          <path d="M 40 62 Q 50 68 60 62" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="mascot-text">
+          <div class="label">🧠 Tips Menghafal</div>
+          <p>Menghafal Al-Qur'an adalah ibadah yang mulia! Yuk, ikuti tips berikut agar mudah menghafal Surah Al-A'la!</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>📋 Langkah-Langkah Menghafal</h3>
+        <ul>
+          <li>🌊 <strong>Bersucilah</strong> terlebih dahulu (berwudhu)</li>
+          <li>🤲 <strong>Berniatlah</strong> karena Allah Swt.</li>
+          <li>🔁 <strong>Baca berulang-ulang</strong> satu per satu ayat hingga lancar</li>
+          <li>👥 <strong>Minta teman</strong> menyimak hafalanmu</li>
+          <li>🕌 <strong>Bacalah dalam salat</strong> untuk menguatkan hafalan</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>🎮 Game Puzzle Ayat</h3>
+        <p>Untuk menguatkan hafalan, kamu bisa bermain <strong>puzzle menyusun ayat</strong> di menu Game! Susun potongan-potongan ayat menjadi surah yang utuh.</p>
+      </div>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-outline" onclick="showPage('page-menu')">🏠 Menu</button>
+      <button class="btn btn-primary" onclick="showPage('page-aktivitas')">Aktivitas ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AKTIVITAS ============ -->
+<div class="page" id="page-aktivitas">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">🎯</div>
+      <span>Aktivitas</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">AKTIVITAS INTERAKTIF</div>
+      <h2>🎯 Ayo Mencoba!</h2>
+      <p>Pilih aktivitas yang ingin kamu kerjakan</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('act-match',this)">🔗 Matching</button>
+      <button class="tab-btn" onclick="showTab('act-drag',this)">🎲 Drag & Drop</button>
+    </div>
+
+    <!-- MATCHING -->
+    <div class="tab-content active" id="act-match">
+      <div class="info-card">
+        <h3>🔗 Cocokkan Pesan Pokok dengan Ayatnya</h3>
+        <p>Klik satu item di kolom kiri, lalu klik pasangannya di kolom kanan.</p>
+      </div>
+      <div class="matching-container" id="matching-game">
+        <div class="matching-col">
+          <h4>📜 Pesan Pokok</h4>
+          <div id="match-left"></div>
+        </div>
+        <div class="matching-col">
+          <h4>📖 Ayat</h4>
+          <div id="match-right"></div>
+        </div>
+      </div>
+      <div class="flex-center mt-2">
+        <button class="btn btn-secondary" onclick="initMatching()">🔄 Ulangi</button>
+      </div>
+    </div>
+
+    <!-- DRAG & DROP -->
+    <div class="tab-content" id="act-drag">
+      <div class="info-card">
+        <h3>🎲 Susun Ayat dengan Benar</h3>
+        <p>Seret potongan ayat ke kotak yang sesuai dengan artinya!</p>
+      </div>
+      <div id="drag-game"></div>
+      <div class="flex-center mt-2">
+        <button class="btn btn-secondary" onclick="initDragDrop()">🔄 Ulangi</button>
+      </div>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-outline" onclick="showPage('page-menu')">🏠 Menu</button>
+      <button class="btn btn-primary" onclick="showPage('page-game')">Game ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GAME ============ -->
+<div class="page" id="page-game">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">🎮</div>
+      <span>Game</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">GAME EDUKATIF</div>
+      <h2>🎮 Puzzle Surah Al-A'la</h2>
+      <p>Susun potongan ayat menjadi surah yang utuh!</p>
+    </div>
+
+    <div class="mascot-box">
+      <svg class="mascot-svg" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#F0FAF6"/>
+        <circle cx="50" cy="50" r="30" fill="#FDBF60"/>
+        <path d="M 25 40 Q 25 25 50 25 Q 75 25 75 40 L 75 45 L 25 45 Z" fill="#0F8B6E"/>
+        <circle cx="42" cy="52" r="3" fill="#1E3A5F"/>
+        <circle cx="58" cy="52" r="3" fill="#1E3A5F"/>
+        <path d="M 40 62 Q 50 68 60 62" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="mascot-text">
+        <div class="label">🎯 Cara Bermain</div>
+        <p>Seret potongan ayat di bawah dan letakkan di kotak jawaban sesuai urutan yang benar. Kamu bisa memilih level mudah (5 ayat) atau sulit (19 ayat)!</p>
+      </div>
+    </div>
+
+    <div class="flex-center mb-2">
+      <button class="btn btn-outline" onclick="initPuzzle(5)">🌱 Mudah (5 Ayat)</button>
+      <button class="btn btn-primary" onclick="initPuzzle(19)">🔥 Sulit (19 Ayat)</button>
+    </div>
+
+    <div class="puzzle-container">
+      <h4 style="color:var(--primary);margin-bottom:12px;text-align:center">📦 Potongan Ayat</h4>
+      <div class="puzzle-pieces" id="puzzle-pieces"></div>
+      <h4 style="color:var(--primary);margin:20px 0 12px;text-align:center">📝 Kotak Jawaban (susun dari ayat 1)</h4>
+      <div class="puzzle-dropzone" id="puzzle-dropzone">
+        <span style="color:#999">Letakkan ayat di sini...</span>
+      </div>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-secondary" onclick="checkPuzzle()">✅ Periksa Jawaban</button>
+      <button class="btn btn-outline" onclick="initPuzzle(currentPuzzleLevel)">🔄 Acak Ulang</button>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-outline" onclick="showPage('page-menu')">🏠 Menu</button>
+      <button class="btn btn-primary" onclick="showPage('page-latihan')">Latihan ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LATIHAN ============ -->
+<div class="page" id="page-latihan">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">📝</div>
+      <span>Latihan</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">LATIHAN</div>
+      <h2>📝 Uji Pemahamanmu</h2>
+      <p>Jawab pertanyaan berikut untuk menguji pemahamanmu</p>
+    </div>
+
+    <div id="latihan-container"></div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-outline" onclick="showPage('page-menu')">🏠 Menu</button>
+      <button class="btn btn-primary" onclick="showPage('page-kuis')">Kuis Akhir ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ KUIS ============ -->
+<div class="page" id="page-kuis">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">❓</div>
+      <span>Kuis</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">KUIS AKHIR</div>
+      <h2>❓ Evaluasi Akhir</h2>
+      <p>10 soal menantimu! Jawab dengan teliti ya!</p>
+    </div>
+
+    <div class="quiz-container">
+      <div class="quiz-progress">
+        <span>Soal <span id="q-current">1</span> dari <span id="q-total">10</span></span>
+        <span>⭐ <span id="q-score">0</span> poin</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="q-progress" style="width:10%"></div>
+      </div>
+      <div id="quiz-content"></div>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-outline" onclick="showPage('page-menu')">🏠 Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HASIL ============ -->
+<div class="page" id="page-hasil">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">🏆</div>
+      <span>Hasil</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">HASIL BELAJAR</div>
+      <h2>🏆 Pencapaianmu</h2>
+      <p>Lihat hasil belajarmu di sini!</p>
+    </div>
+
+    <div class="result-card">
+      <div style="font-size:60px" id="result-emoji">🌟</div>
+      <div class="result-badge" id="result-badge">Hebat!</div>
+      <div class="result-score"><span id="result-score">0</span></div>
+      <div style="opacity:.9;font-size:18px">Total Poin yang Diperoleh</div>
+      
+      <div class="result-stats">
+        <div class="stat-item">
+          <div class="stat-value" id="stat-quiz">0</div>
+          <div class="stat-label">Skor Kuis</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-activities">0</div>
+          <div class="stat-label">Aktivitas Selesai</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-correct">0</div>
+          <div class="stat-label">Jawaban Benar</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-time">0:00</div>
+          <div class="stat-label">Waktu Belajar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📊 Ringkasan Pembelajaran</h3>
+      <p>Kamu telah mempelajari:</p>
+      <ul>
+        <li>✅ Membaca Surah Al-A'la dengan tartil</li>
+        <li>✅ Menulis ayat dengan benar</li>
+        <li>✅ Memahami 4 pesan pokok surah</li>
+        <li>✅ Tips menghafal Al-Qur'an</li>
+      </ul>
+    </div>
+
+    <div class="mascot-box">
+      <svg class="mascot-svg" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#F0FAF6"/>
+        <circle cx="50" cy="50" r="30" fill="#FDBF60"/>
+        <path d="M 25 40 Q 25 25 50 25 Q 75 25 75 40 L 75 45 L 25 45 Z" fill="#0F8B6E"/>
+        <circle cx="42" cy="52" r="3" fill="#1E3A5F"/>
+        <circle cx="58" cy="52" r="3" fill="#1E3A5F"/>
+        <path d="M 40 62 Q 50 68 60 62" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="mascot-text">
+        <div class="label">🌟 Pesan Rahmi</div>
+        <p id="result-message">Tetap semangat belajar! Setiap usaha kamu sangat berharga. Jangan lupa untuk terus membaca Al-Qur'an setiap hari ya!</p>
+      </div>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-outline" onclick="showPage('page-menu')">🏠 Menu Utama</button>
+      <button class="btn btn-primary" onclick="showPage('page-refleksi')">Refleksi ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REFLEKSI ============ -->
+<div class="page" id="page-refleksi">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">💭</div>
+      <span>Refleksi</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">REFLEKSI DIRI</div>
+      <h2>💭 Renungkan Belajar Hari Ini</h2>
+      <p>Ceritakan pengalaman belajarmu!</p>
+    </div>
+
+    <div class="reflection-card">
+      <div class="reflection-question">😊 Bagaimana perasaanmu setelah belajar Surah Al-A'la?</div>
+      <div class="emoji-group" id="emoji-feeling">
+        <button class="emoji-btn" data-value="senang" onclick="selectEmoji('feeling',this)">😄</button>
+        <button class="emoji-btn" data-value="biasa" onclick="selectEmoji('feeling',this)">🙂</button>
+        <button class="emoji-btn" data-value="bingung" onclick="selectEmoji('feeling',this)">😕</button>
+        <button class="emoji-btn" data-value="sulit" onclick="selectEmoji('feeling',this)">😓</button>
+      </div>
+    </div>
+
+    <div class="reflection-card">
+      <div class="reflection-question">⭐ Seberapa mudah kamu memahami materi ini?</div>
+      <div class="star-group" id="star-rating">
+        <button class="star-btn" data-value="1" onclick="selectStar(1)">★</button>
+        <button class="star-btn" data-value="2" onclick="selectStar(2)">★</button>
+        <button class="star-btn" data-value="3" onclick="selectStar(3)">★</button>
+        <button class="star-btn" data-value="4" onclick="selectStar(4)">★</button>
+        <button class="star-btn" data-value="5" onclick="selectStar(5)">★</button>
+      </div>
+    </div>
+
+    <div class="reflection-card">
+      <div class="reflection-question">🎯 Bagian mana yang paling kamu sukai?</div>
+      <div class="emoji-group" id="emoji-favorite">
+        <button class="emoji-btn" data-value="membaca" onclick="selectEmoji('favorite',this)" style="font-size:20px;width:auto;padding:12px 20px">📖 Membaca</button>
+        <button class="emoji-btn" data-value="menulis" onclick="selectEmoji('favorite',this)" style="font-size:20px;width:auto;padding:12px 20px">✍️ Menulis</button>
+        <button class="emoji-btn" data-value="pesan" onclick="selectEmoji('favorite',this)" style="font-size:20px;width:auto;padding:12px 20px">💡 Pesan Pokok</button>
+        <button class="emoji-btn" data-value="game" onclick="selectEmoji('favorite',this)" style="font-size:20px;width:auto;padding:12px 20px">🎮 Game</button>
+      </div>
+    </div>
+
+    <div class="reflection-card">
+      <div class="reflection-question">🤔 Apa yang masih sulit kamu pahami?</div>
+      <textarea class="reflection-input" id="reflect-difficult" placeholder="Tuliskan di sini..."></textarea>
+    </div>
+
+    <div class="reflection-card">
+      <div class="reflection-question">🌟 Apa yang ingin kamu pelajari lebih lanjut?</div>
+      <textarea class="reflection-input" id="reflect-future" placeholder="Tuliskan di sini..."></textarea>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-secondary" onclick="saveReflection()">💾 Simpan Refleksi</button>
+      <button class="btn btn-primary" onclick="showPage('page-penutup')">Penutup ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PETUNJUK ============ -->
+<div class="page" id="page-petunjuk">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">📋</div>
+      <span>Petunjuk</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="section-header">
+      <div class="section-tag">PANDUAN</div>
+      <h2>📋 Cara Menggunakan Media</h2>
+      <p>Ikuti panduan berikut untuk belajar dengan optimal</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🎯 Langkah-Langkah Belajar</h3>
+      <ul>
+        <li><strong>1. Beranda</strong> — Baca apersepsi & tonton video pengantar</li>
+        <li><strong>2. Materi</strong> — Pelajari 4 bagian: Membaca, Menulis, Pesan Pokok, Menghafal</li>
+        <li><strong>3. Aktivitas</strong> — Kerjakan latihan matching & drag-drop</li>
+        <li><strong>4. Game</strong> — Mainkan puzzle susun ayat</li>
+        <li><strong>5. Latihan</strong> — Uji pemahaman dengan feedback langsung</li>
+        <li><strong>6. Kuis</strong> — Kerjakan 10 soal evaluasi akhir</li>
+        <li><strong>7. Hasil</strong> — Lihat skor & pencapaianmu</li>
+        <li><strong>8. Refleksi</strong> — Renungkan pengalaman belajarmu</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>💡 Tips Belajar Efektif</h3>
+      <ul>
+        <li>🌊 Berwudhu sebelum membaca Al-Qur'an</li>
+        <li>🤲 Berdoa sebelum belajar</li>
+        <li>🔁 Ulangi membaca ayat hingga lancar</li>
+        <li>📝 Catat poin-poin penting</li>
+        <li>👥 Diskusi dengan teman atau guru</li>
+        <li>🕌 Praktik membaca dalam salat</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>🎮 Fitur Interaktif</h3>
+      <ul>
+        <li><strong>⭐ Sistem Poin</strong> — Kumpulkan poin dari setiap aktivitas</li>
+        <li><strong>💾 Simpan Progres</strong> — Otomatis tersimpan di perangkat</li>
+        <li><strong>🔀 Soal Acak</strong> — Setiap kuis berbeda urutannya</li>
+        <li><strong>🎯 Feedback Langsung</strong> — Ketahui jawaban benar/salah</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>📱 Kompatibilitas</h3>
+      <p>Media ini dapat digunakan di:</p>
+      <ul>
+        <li>🖥️ Papan Interaktif (FID)</li>
+        <li>💻 Desktop/Laptop</li>
+        <li>📱 Smartphone & Tablet</li>
+      </ul>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-primary" onclick="showPage('page-menu')">🏠 Kembali ke Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PENUTUP ============ -->
+<div class="page" id="page-penutup">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="showPage('page-menu')">
+      <div class="nav-brand-icon">🌟</div>
+      <span>Penutup</span>
+    </div>
+    <div class="nav-score">⭐ <span class="total-score-display">0</span></div>
+  </nav>
+  <div class="content-wrap">
+    <div class="result-card">
+      <div style="font-size:80px">🎉</div>
+      <h2 style="color:#fff;margin:16px 0;font-size:32px">Alhamdulillah!</h2>
+      <p style="font-size:18px;opacity:.95;max-width:600px;margin:0 auto">Kamu telah menyelesaikan pembelajaran Surah Al-A'la dengan baik!</p>
+    </div>
+
+    <div class="mascot-box">
+      <svg class="mascot-svg" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#F0FAF6"/>
+        <circle cx="50" cy="50" r="30" fill="#FDBF60"/>
+        <path d="M 25 40 Q 25 25 50 25 Q 75 25 75 40 L 75 45 L 25 45 Z" fill="#0F8B6E"/>
+        <circle cx="42" cy="52" r="3" fill="#1E3A5F"/>
+        <circle cx="58" cy="52" r="3" fill="#1E3A5F"/>
+        <path d="M 40 62 Q 50 68 60 62" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="35" cy="58" r="3" fill="#EC4899" opacity=".5"/>
+        <circle cx="65" cy="58" r="3" fill="#EC4899" opacity=".5"/>
+      </svg>
+      <div class="mascot-text">
+        <div class="label">🌟 Pesan dari Rahmi</div>
+        <p><strong>"Barakallah, teman-teman!"</strong> Ingatlah, Surah Al-A'la mengajarkan kita untuk selalu bertasbih, mensucikan nama Allah, dan mengutamakan akhirat. Semoga ilmu yang kamu dapatkan hari ini menjadi berkah dan diamalkan dalam kehidupan sehari-hari. Teruslah membaca Al-Qur'an dan rajin salat ya! 🤲✨</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📜 Pesan Penutup</h3>
+      <p style="font-style:italic;color:var(--text-soft);font-size:17px">"Dan carilah (pahala) negeri akhirat dengan apa yang telah dianugerahkan Allah kepadamu, tetapi janganlah kamu lupakan bagianmu di dunia..." <br><strong>— Q.S. Al-Qasas [28]: 77</strong></p>
+    </div>
+
+    <div class="flex-center mt-3">
+      <button class="btn btn-outline" onclick="resetAll()">🔄 Ulangi Media</button>
+      <button class="btn btn-primary" onclick="showPage('page-menu')">🏠 Menu Utama</button>
+    </div>
+
+    <div class="text-center mt-3" style="color:var(--text-soft);font-size:14px">
+      <p>© 2026 • Media Pembelajaran Interaktif</p>
+      <p>Dibuat dengan ❤️ oleh <strong>Abu Rahmi</strong></p>
+      <p>Pendidikan Agama Islam & Budi Pekerti • Kelas VI SD</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="modal-title">🎉 Selamat!</h3>
+    <p id="modal-message">Kamu berhasil!</p>
+    <div class="flex-center mt-3">
+      <button class="btn btn-primary" onclick="closeModal()">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ DATA ============
+const AYAT = [
+  {n:1, ar:"سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى", tr:"Sucikanlah nama Tuhanmu yang Mahatinggi"},
+  {n:2, ar:"الَّذِي خَلَقَ فَسَوَّىٰ", tr:"Yang menciptakan lalu menyempurnakan (ciptaan-Nya)"},
+  {n:3, ar:"وَالَّذِي قَدَّرَ فَهَدَىٰ", tr:"Dan yang menentukan kadar, lalu memberi petunjuk"},
+  {n:4, ar:"وَالَّذِي أَخْرَجَ الْمَرْعَىٰ", tr:"Dan yang mengeluarkan rumput rerumputan"},
+  {n:5, ar:"فَجَعَلَهُ غُثَاءً أَحْوَىٰ", tr:"Lalu dijadikan-Nya rumput itu kehitam-hitaman"},
+  {n:6, ar:"سَنُقْرِئُكَ فَلَا تَنْسَىٰ", tr:"Kami akan membacakanmu (Al-Qur'an) maka kamu tidak akan lupa"},
+  {n:7, ar:"إِلَّا مَا شَاءَ اللَّهُ ۚ إِنَّهُ يَعْلَمُ الْجَهْرَ وَمَا يَخْفَىٰ", tr:"Kecuali apa yang dikehendaki Allah. Sungguh, Dia mengetahui yang terang dan yang tersembunyi"},
+  {n:8, ar:"وَنُيَسِّرُكَ لِلْيُسْرَىٰ", tr:"Dan Kami akan memberi kemudahan bagimu menuju kemudahan"},
+  {n:9, ar:"فَذَكِّرْ إِنْ نَفَعَتِ الذِّكْرَىٰ", tr:"Maka berilah peringatan, jika peringatan itu bermanfaat"},
+  {n:10, ar:"سَيَذَّكَّرُ مَنْ يَخْشَىٰ", tr:"Orang yang takut (kepada Allah) akan mendapat pelajaran"},
+  {n:11, ar:"وَيَتَجَنَّبُهَا الْأَشْقَى", tr:"Dan orang-orang celaka akan menjauhinya"},
+  {n:12, ar:"الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ", tr:"Yang akan memasuki api yang besar (neraka)"},
+  {n:13, ar:"ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ", tr:"Selanjutnya dia tidak mati di dalamnya dan tidak (pula) hidup"},
+  {n:14, ar:"قَدْ أَفْلَحَ مَنْ تَزَكَّىٰ", tr:"Sungguh beruntung orang yang menyucikan diri"},
+  {n:15, ar:"وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ", tr:"Dan mengingat nama Tuhannya, lalu dia salat"},
+  {n:16, ar:"بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا", tr:"Tetapi kamu (orang-orang kafir) memilih kehidupan dunia"},
+  {n:17, ar:"وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ", tr:"Sedang kehidupan akhirat lebih baik dan lebih kekal"},
+  {n:18, ar:"إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ", tr:"Sesungguhnya ini benar-benar terdapat dalam kitab-kitab yang dahulu"},
+  {n:19, ar:"صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ", tr:"(Yaitu) Kitab-kitab Ibrahim dan Musa"}
+];
+
+const QUIZ_BANK = [
+  {q:"Nama surah al-A'la diambil dari ayat pertama yang artinya...", o:["Maha Mulia","Maha Tinggi","Maha Agung","Maha Sempurna"], a:1, e:"Al-A'la artinya 'Yang Paling Tinggi', diambil dari ayat pertama surah ini."},
+  {q:"Q.S. al-A'la sering dibaca Rasulullah ﷺ ketika salat...", o:["Sunah","Wajib","Jumat","Rawatib"], a:2, e:"Rasulullah ﷺ sering membaca surah ini pada rakaat pertama salat Jumat, salat Hari Raya, dan salat Witir."},
+  {q:"Makharijul huruf artinya...", o:["Hukum tajwid","Bentuk-bentuk huruf","Tempat keluarnya huruf","Panjang pendeknya huruf"], a:2, e:"Makharijul huruf adalah tempat keluarnya huruf. Penting untuk melafalkan huruf dengan benar agar tidak mengubah arti."},
+  {q:"Perhatikan: ... ءًۤاثَغُ هَٗلعَ جَفَ . Kata yang tepat untuk melengkapi adalah...", o:["أَهْوَى","فَهَدَىٰ","تَزَكَّىٰ","الْأَحْوَى"], a:3, e:"Jawaban yang benar adalah 'الْأَحْوَى' (al-ahwa) yang artinya kehitam-hitaman. Bukan 'أَهْوَى' yang artinya jatuh."},
+  {q:"Perhatikan: وَٱلَّذِى قَدَرَ فَحَدَىٰ . Kesalahan ayat di atas terdapat pada...", o:["وَٱلَّذِى","قَدَرَ","فَحَدَىٰ","Semua benar"], a:2, e:"Seharusnya 'فَهَدَىٰ' (fahada) artinya 'lalu memberi petunjuk', bukan 'فَحَدَىٰ' (fahadā) yang artinya 'mendorong'."},
+  {q:"Terjemahan dari وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ yang tepat adalah...", o:["Dan kehidupan akhirat lebih baik dan lebih kekal","Sungguh beruntung orang yang menyucikan diri","Dia tidak mati dan tidak pula hidup","Kamu memilih kehidupan dunia"], a:0, e:"Ayat ke-17 ini menjelaskan bahwa kehidupan akhirat lebih baik dan lebih kekal daripada kehidupan dunia."},
+  {q:"Pesan pokok Q.S. al-A'la ayat pertama adalah...", o:["Perintah bertasbih dan berzikir","Perintah berdakwah","Larangan menyekutukan Allah","Larangan mementingkan dunia"], a:0, e:"Ayat pertama 'Sucikanlah nama Tuhanmu yang Mahatinggi' mengandung perintah untuk bertasbih dan berzikir kepada Allah."},
+  {q:"Perintah berdakwah atau memberikan peringatan sering disebut...", o:["Al-dzikr","Talabul ilmi","Tarbiyah islamiyah","Amar makruf nahi mungkar"], a:3, e:"Amar makruf nahi mungkar artinya mengajak kepada kebaikan dan mencegah dari kemungkaran."},
+  {q:"Manakah yang BUKAN pesan pokok Q.S. al-A'la?", o:["Perintah bertasbih","Perintah berdakwah","Larangan menyekutukan Allah","Larangan mementingkan dunia"], a:2, e:"Larangan menyekutukan Allah bukan termasuk pesan pokok khusus Q.S. al-A'la. Pesan pokoknya: bertasbih, kesempurnaan ciptaan, dakwah, larangan mementingkan dunia."},
+  {q:"Surah Al-A'la termasuk golongan surah...", o:["Madaniyah","Makiyah","Musaddasah","Mi'in"], a:1, e:"Surah Al-A'la adalah surah Makiyah, diwahyukan di Mekah sebelum hijrah."},
+  {q:"Jumlah ayat Surah Al-A'la adalah...", o:["15 ayat","17 ayat","19 ayat","21 ayat"], a:2, e:"Surah Al-A'la terdiri dari 19 ayat."},
+  {q:"Urutan Surah Al-A'la dalam Al-Qur'an adalah surah ke...", o:["85","86","87","88"], a:2, e:"Surah Al-A'la adalah surah ke-87 dalam Al-Qur'an."}
+];
+
+const LATIHAN_BANK = [
+  {q:"Apa arti kata 'Al-A'la'?", o:["Maha Besar","Maha Tinggi","Maha Kuat","Maha Kaya"], a:1, e:"Al-A'la artinya 'Yang Paling Tinggi'."},
+  {q:"Surah Al-A'la terdiri dari ... ayat.", o:["17","18","19","20"], a:2, e:"Surah Al-A'la terdiri dari 19 ayat."},
+  {q:"Lafal zikir yang berarti 'Maha Suci Allah' adalah...", o:["Tahmid","Tahlil","Tasbih","Takbir"], a:2, e:"Tasbih berarti 'Maha Suci Allah' (Subhanallah)."},
+  {q:"Amar makruf nahi mungkar artinya...", o:["Menyucikan nama Allah","Mengajak kebaikan mencegah kemungkaran","Mencari ilmu","Berbuat baik"], a:1, e:"Amar makruf nahi mungkar = mengajak kepada kebaikan dan mencegah dari kemungkaran."},
+  {q:"Menurut Q.S. Al-A'la, kehidupan yang lebih baik dan kekal adalah...", o:["Dunia","Akhirat","Kedua-duanya sama","Tidak ada yang kekal"], a:1, e:"Ayat 17 menjelaskan bahwa kehidupan akhirat lebih baik dan lebih kekal."}
+];
+
+const MATCH_DATA = [
+  {left:"Perintah bertasbih", right:"سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى", id:1},
+  {left:"Kesempurnaan ciptaan", right:"الَّذِي خَلَقَ فَسَوَّىٰ", id:2},
+  {left:"Akhirat lebih kekal", right:"وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ", id:3},
+  {left:"Orang beruntung", right:"قَدْ أَفْلَحَ مَنْ تَزَكَّىٰ", id:4}
+];
+
+const DRAG_DATA = [
+  {ar:"سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى", tr:"Sucikanlah nama Tuhanmu yang Mahatinggi"},
+  {ar:"الَّذِي خَلَقَ فَسَوَّىٰ", tr:"Yang menciptakan lalu menyempurnakan"},
+  {ar:"وَالَّذِي قَدَّرَ فَهَدَىٰ", tr:"Dan yang menentukan kadar lalu memberi petunjuk"},
+  {ar:"قَدْ أَفْلَحَ مَنْ تَزَكَّىٰ", tr:"Sungguh beruntung orang yang menyucikan diri"},
+  {ar:"وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ", tr:"Kehidupan akhirat lebih baik dan lebih kekal"}
+];
+
+// ============ STATE ============
+let state = {
+  totalScore:0,
+  quizScore:0,
+  activitiesCompleted:0,
+  correctAnswers:0,
+  startTime:Date.now(),
+  currentQuiz:0,
+  quizQuestions:[],
+  quizAnswered:false,
+  reflection:{},
+  matchingSelected:null,
+  matchedPairs:0
+};
+let currentPuzzleLevel = 5;
+
+// Load from localStorage
+function loadState(){
+  const saved = localStorage.getItem('mpi-alala-state');
+  if(saved){
+    try{
+      const s = JSON.parse(saved);
+      Object.assign(state, s);
+    }catch(e){}
+  }
+}
+function saveState(){
+  localStorage.setItem('mpi-alala-state', JSON.stringify(state));
+  updateScoreDisplays();
+}
+function updateScoreDisplays(){
+  document.querySelectorAll('.total-score-display, #total-score').forEach(el=>{
+    el.textContent = state.totalScore;
+  });
+}
+
+// ============ NAVIGATION ============
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  
+  // Initialize page-specific content
+  if(id==='page-materi') initAyatList();
+  if(id==='page-aktivitas'){initMatching();initDragDrop();}
+  if(id==='page-game') initPuzzle(currentPuzzleLevel);
+  if(id==='page-latihan') initLatihan();
+  if(id==='page-kuis') initQuiz();
+  if(id==='page-hasil') updateResult();
+}
+
+function showTab(tabId, btn){
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const container = parent.parentElement;
+  container.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+}
+
+// ============ AYAT LIST ============
+function initAyatList(){
+  const list1 = document.getElementById('ayat-list-1');
+  const list2 = document.getElementById('ayat-list-2');
+  if(list1.children.length>0) return;
+  
+  AYAT.slice(0,10).forEach(a=>{
+    list1.appendChild(createAyatCard(a));
+  });
+  AYAT.slice(10).forEach(a=>{
+    list2.appendChild(createAyatCard(a));
+  });
+}
+
+function createAyatCard(a){
+  const div = document.createElement('div');
+  div.className = 'ayat-card';
+  div.innerHTML = `
+    <div class="ayat-number">${a.n}</div>
+    <div class="ayat-arabic">${a.ar}</div>
+    <div class="ayat-translation"><em>${a.tr}</em></div>
+  `;
+  return div;
+}
+
+// ============ MATCHING GAME ============
+function initMatching(){
+  state.matchingSelected = null;
+  state.matchedPairs = 0;
+  const left = document.getElementById('match-left');
+  const right = document.getElementById('match-right');
+  left.innerHTML = '';
+  right.innerHTML = '';
+  
+  const leftItems = [...MATCH_DATA].sort(()=>Math.random()-0.5);
+  const rightItems = [...MATCH_DATA].sort(()=>Math.random()-0.5);
+  
+  leftItems.forEach(m=>{
+    const div = document.createElement('div');
+    div.className = 'matching-item';
+    div.dataset.id = m.id;
+    div.dataset.side = 'left';
+    div.textContent = m.left;
+    div.onclick = ()=>selectMatch(div);
+    left.appendChild(div);
+  });
+  
+  rightItems.forEach(m=>{
+    const div = document.createElement('div');
+    div.className = 'matching-item';
+    div.dataset.id = m.id;
+    div.dataset.side = 'right';
+    div.innerHTML = `<span class="arabic">${m.right}</span>`;
+    div.onclick = ()=>selectMatch(div);
+    right.appendChild(div);
+  });
+}
+
+function selectMatch(el){
+  if(el.classList.contains('matched')) return;
+  
+  if(!state.matchingSelected){
+    state.matchingSelected = el;
+    el.classList.add('selected');
+    return;
+  }
+  
+  if(state.matchingSelected === el){
+    el.classList.remove('selected');
+    state.matchingSelected = null;
+    return;
+  }
+  
+  if(state.matchingSelected.dataset.side === el.dataset.side){
+    state.matchingSelected.classList.remove('selected');
+    state.matchingSelected = el;
+    el.classList.add('selected');
+    return;
+  }
+  
+  // Check match
+  if(state.matchingSelected.dataset.id === el.dataset.id){
+    state.matchingSelected.classList.remove('selected');
+    state.matchingSelected.classList.add('matched');
+    el.classList.add('matched');
+    state.matchedPairs++;
+    state.totalScore += 10;
+    state.correctAnswers++;
+    saveState();
+    showConfetti();
+    
+    if(state.matchedPairs === MATCH_DATA.length){
+      state.activitiesCompleted++;
+      saveState();
+      setTimeout(()=>showModal('🎉 Hebat!','Kamu berhasil mencocokkan semua pasangan! +40 poin'), 500);
+    }
+  } else {
+    const prev = state.matchingSelected;
+    el.classList.add('wrong');
+    prev.classList.add('wrong');
+    setTimeout(()=>{
+      el.classList.remove('wrong','selected');
+      prev.classList.remove('wrong','selected');
+    }, 600);
+  }
+  state.matchingSelected = null;
+}
+
+// ============ DRAG & DROP ============
+function initDragDrop(){
+  const container = document.getElementById('drag-game');
+  container.innerHTML = '';
+  
+  const shuffled = [...DRAG_DATA].sort(()=>Math.random()-0.5);
+  
+  shuffled.forEach((d,i)=>{
+    const card = document.createElement('div');
+    card.className = 'info-card';
+    card.style.marginBottom = '16px';
+    card.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+        <div style="background:linear-gradient(135deg,#F0FAF6,#FFFBEB);padding:16px;border-radius:12px;width:100%;text-align:center">
+          <div class="arabic" style="font-size:26px">${d.ar}</div>
+        </div>
+        <div class="drop-zone" data-answer="${d.tr}" style="width:100%;min-height:60px;border:3px dashed var(--primary);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;color:var(--text-soft)">
+          <span>📥 Seret terjemahan ke sini</span>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  
+  const piecesBox = document.createElement('div');
+  piecesBox.style.cssText = 'background:#fff;padding:20px;border-radius:var(--radius);box-shadow:var(--shadow);margin-top:20px';
+  piecesBox.innerHTML = '<h4 style="color:var(--primary);margin-bottom:12px;text-align:center">📦 Terjemahan (seret ke kotak yang sesuai)</h4>';
+  const pieces = document.createElement('div');
+  pieces.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center';
+  pieces.id = 'drag-pieces';
+  
+  const shuffledTr = [...DRAG_DATA].map(d=>d.tr).sort(()=>Math.random()-0.5);
+  shuffledTr.forEach(tr=>{
+    const piece = document.createElement('div');
+    piece.className = 'puzzle-piece';
+    piece.style.direction = 'ltr';
+    piece.style.fontFamily = 'Nunito';
+    piece.style.fontSize = '16px';
+    piece.textContent = tr;
+    piece.draggable = true;
+    piece.dataset.text = tr;
+    piece.ondragstart = e=>{
+      e.dataTransfer.setData('text', tr);
+      piece.style.opacity = '.5';
+    };
+    piece.ondragend = ()=>piece.style.opacity = '1';
+    
+    // Touch support
+    piece.ontouchstart = e=>{
+      piece.dataset.touching = 'true';
+      piece.style.opacity = '.7';
+    };
+    piece.onclick = ()=>{
+      if(piece.classList.contains('placed')) return;
+      if(window.selectedDragPiece){
+        window.selectedDragPiece.style.background = '#fff';
+        window.selectedDragPiece.style.color = '';
+      }
+      window.selectedDragPiece = piece;
+      piece.style.background = 'var(--secondary)';
+      piece.style.color = 'var(--dark)';
+    };
+    
+    pieces.appendChild(piece);
+  });
+  piecesBox.appendChild(pieces);
+  container.appendChild(piecesBox);
+  
+  // Setup drop zones
+  setTimeout(()=>{
+    document.querySelectorAll('.drop-zone').forEach(zone=>{
+      zone.ondragover = e=>{e.preventDefault();zone.classList.add('drag-over')};
+      zone.ondragleave = ()=>zone.classList.remove('drag-over');
+      zone.ondrop = e=>{
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const text = e.dataTransfer.getData('text');
+        handleDrop(zone, text);
+      };
+      zone.onclick = ()=>{
+        if(window.selectedDragPiece){
+          handleDrop(zone, window.selectedDragPiece.dataset.text);
+          window.selectedDragPiece = null;
+        }
+      };
+    });
+  }, 100);
+}
+
+function handleDrop(zone, text){
+  if(zone.dataset.filled) return;
+  if(zone.dataset.answer === text){
+    zone.innerHTML = `<span style="color:var(--success)">✅ ${text}</span>`;
+    zone.dataset.filled = 'true';
+    zone.style.borderStyle = 'solid';
+    zone.style.borderColor = 'var(--success)';
+    zone.style.background = '#F0FDF4';
+    
+    // Mark piece as placed
+    document.querySelectorAll('#drag-pieces .puzzle-piece').forEach(p=>{
+      if(p.dataset.text === text) {
+        p.classList.add('placed');
+        p.style.opacity = '.4';
+        p.style.background = '#F0FDF4';
+        p.style.color = 'var(--success)';
+      }
+    });
+    
+    state.totalScore += 10;
+    state.correctAnswers++;
+    saveState();
+    
+    // Check all done
+    const allFilled = [...document.querySelectorAll('.drop-zone')].every(z=>z.dataset.filled);
+    if(allFilled){
+      state.activitiesCompleted++;
+      saveState();
+      setTimeout(()=>showModal('🎉 Sempurna!','Semua terjemahan berhasil dicocokkan! +50 poin'), 500);
+    }
+  } else {
+    zone.style.animation = 'shake .4s';
+    zone.style.borderColor = 'var(--error)';
+    setTimeout(()=>{
+      zone.style.animation = '';
+      zone.style.borderColor = 'var(--primary)';
+    }, 500);
+  }
+}
+
+// ============ PUZZLE GAME ============
+function initPuzzle(level){
+  currentPuzzleLevel = level;
+  const pieces = document.getElementById('puzzle-pieces');
+  const dropzone = document.getElementById('puzzle-dropzone');
+  pieces.innerHTML = '';
+  dropzone.innerHTML = '<span style="color:#999">Letakkan ayat di sini...</span>';
+  
+  const subset = AYAT.slice(0, level);
+  const shuffled = [...subset].sort(()=>Math.random()-0.5);
+  
+  shuffled.forEach(a=>{
+    const piece = document.createElement('div');
+    piece.className = 'puzzle-piece';
+    piece.dataset.num = a.n;
+    piece.textContent = a.ar;
+    piece.draggable = true;
+    piece.ondragstart = e=>{
+      e.dataTransfer.setData('num', a.n);
+      piece.style.opacity = '.5';
+    };
+    piece.ondragend = ()=>piece.style.opacity = '1';
+    piece.onclick = ()=>{
+      if(piece.classList.contains('placed')) return;
+      addToDropzone(a.n, a.ar);
+      piece.classList.add('placed');
+    };
+    pieces.appendChild(piece);
+  });
+  
+  dropzone.ondragover = e=>{e.preventDefault();dropzone.classList.add('drag-over')};
+  dropzone.ondragleave = ()=>dropzone.classList.remove('drag-over');
+  dropzone.ondrop = e=>{
+    e.preventDefault();
+    dropzone.classList.remove('drag-over');
+    const num = parseInt(e.dataTransfer.getData('num'));
+    const ayat = AYAT.find(a=>a.n===num);
+    addToDropzone(num, ayat.ar);
+    // Mark piece as placed
+    pieces.querySelectorAll('.puzzle-piece').forEach(p=>{
+      if(parseInt(p.dataset.num)===num) p.classList.add('placed');
+    });
+  };
+}
+
+function addToDropzone(num, ar){
+  const dropzone = document.getElementById('puzzle-dropzone');
+  if(dropzone.querySelector('span')) dropzone.innerHTML = '';
+  const piece = document.createElement('div');
+  piece.className = 'puzzle-piece';
+  piece.dataset.num = num;
+  piece.textContent = ar;
+  piece.onclick = ()=>{
+    if(confirm('Hapus ayat ini dari kotak jawaban?')){
+      piece.remove();
+      // Unmark from pieces
+      document.querySelectorAll('#puzzle-pieces .puzzle-piece').forEach(p=>{
+        if(parseInt(p.dataset.num)===num) p.classList.remove('placed');
+      });
+      if(dropzone.children.length===0){
+        dropzone.innerHTML = '<span style="color:#999">Letakkan ayat di sini...</span>';
+      }
+    }
+  };
+  dropzone.appendChild(piece);
+}
+
+function checkPuzzle(){
+  const dropzone = document.getElementById('puzzle-dropzone');
+  const pieces = [...dropzone.querySelectorAll('.puzzle-piece')];
+  
+  if(pieces.length === 0){
+    showModal('🤔 Belum Ada Ayat','Silakan susun ayat terlebih dahulu!');
+    return;
+  }
+  
+  let correct = true;
+  let expected = 1;
+  pieces.forEach(p=>{
+    const num = parseInt(p.dataset.num);
+    if(num === expected){
+      p.style.background = '#F0FDF4';
+      p.style.borderColor = 'var(--success)';
+      expected++;
+    } else {
+      p.style.background = '#FEF2F2';
+      p.style.borderColor = 'var(--error)';
+      p.style.animation = 'shake .5s';
+      correct = false;
+    }
+  });
+  
+  if(correct && pieces.length === currentPuzzleLevel){
+    const points = currentPuzzleLevel * 5;
+    state.totalScore += points;
+    state.activitiesCompleted++;
+    state.correctAnswers += currentPuzzleLevel;
+    saveState();
+    showConfetti();
+    showModal('🎉 Masya Allah!','Susunan ayatmu benar! +' + points + ' poin');
+  } else if(!correct){
+    showModal('💪 Coba Lagi!','Urutan ayat masih ada yang salah. Perhatikan urutan ayat dari 1 sampai ' + currentPuzzleLevel + '.');
+  } else {
+    showModal('🤔 Belum Lengkap','Kamu baru menyusun ' + pieces.length + ' dari ' + currentPuzzleLevel + ' ayat. Lengkapi dulu ya!');
+  }
+}
+
+// ============ LATIHAN ============
+function initLatihan(){
+  const container = document.getElementById('latihan-container');
+  container.innerHTML = '';
+  
+  LATIHAN_BANK.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'quiz-container';
+    card.innerHTML = `
+      <div class="quiz-question">${i+1}. ${q.q}</div>
+      <div class="quiz-options" id="lat-${i}">
+        ${q.o.map((opt,j)=>`
+          <div class="quiz-option" data-idx="${j}" onclick="answerLatihan(${i},${j})">
+            <div class="opt-letter">${String.fromCharCode(65+j)}</div>
+            <div>${opt}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="lat-fb-${i}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function answerLatihan(qIdx, optIdx){
+  const q = LATIHAN_BANK[qIdx];
+  const opts = document.querySelectorAll(`#lat-${qIdx} .quiz-option`);
+  const fb = document.getElementById(`lat-fb-${qIdx}`);
+  
+  if(opts[0].classList.contains('correct') || opts[0].classList.contains('wrong')) return;
+  
+  opts.forEach(o=>o.style.pointerEvents='none');
+  
+  if(optIdx === q.a){
+    opts[optIdx].classList.add('correct');
+    fb.className = 'quiz-feedback correct show';
+    fb.innerHTML = `✅ <strong>Benar!</strong> ${q.e}`;
+    state.totalScore += 10;
+    state.correctAnswers++;
+  } else {
+    opts[optIdx].classList.add('wrong');
+    opts[q.a].classList.add('correct');
+    fb.className = 'quiz-feedback wrong show';
+    fb.innerHTML = `❌ <strong>Kurang tepat.</strong> ${q.e}`;
+  }
+  saveState();
+}
+
+// ============ QUIZ ============
+function initQuiz(){
+  state.currentQuiz = 0;
+  state.quizScore = 0;
+  state.quizAnswered = false;
+  
+  // Shuffle and take 10
+  state.quizQuestions = [...QUIZ_BANK].sort(()=>Math.random()-0.5).slice(0,10);
+  document.getElementById('q-total').textContent = state.quizQuestions.length;
+  
+  renderQuiz();
+}
+
+function renderQuiz(){
+  const q = state.quizQuestions[state.currentQuiz];
+  document.getElementById('q-current').textContent = state.currentQuiz + 1;
+  document.getElementById('q-score').textContent = state.quizScore;
+  document.getElementById('q-progress').style.width = ((state.currentQuiz+1)/state.quizQuestions.length*100)+'%';
+  
+  const content = document.getElementById('quiz-content');
+  content.innerHTML = `
+    <div class="quiz-question">${state.currentQuiz+1}. ${q.q}</div>
+    <div class="quiz-options" id="quiz-opts">
+      ${q.o.map((opt,i)=>`
+        <div class="quiz-option" data-idx="${i}" onclick="answerQuiz(${i})">
+          <div class="opt-letter">${String.fromCharCode(65+i)}</div>
+          <div>${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-fb"></div>
+    <div class="flex-center mt-3" id="quiz-nav" style="display:none">
+      <button class="btn btn-primary" onclick="nextQuiz()">
+        ${state.currentQuiz < state.quizQuestions.length-1 ? 'Soal Berikutnya ➡️' : 'Lihat Hasil 🏆'}
+      </button>
+    </div>
+  `;
+  state.quizAnswered = false;
+}
+
+function answerQuiz(idx){
+  if(state.quizAnswered) return;
+  state.quizAnswered = true;
+  
+  const q = state.quizQuestions[state.currentQuiz];
+  const opts = document.querySelectorAll('#quiz-opts .quiz-option');
+  const fb = document.getElementById('quiz-fb');
+  
+  opts.forEach(o=>o.style.pointerEvents='none');
+  
+  if(idx === q.a){
+    opts[idx].classList.add('correct');
+    fb.className = 'quiz-feedback correct show';
+    fb.innerHTML = `✅ <strong>Benar!</strong> ${q.e}`;
+    state.quizScore += 10;
+    state.totalScore += 10;
+    state.correctAnswers++;
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[q.a].classList.add('correct');
+    fb.className = 'quiz-feedback wrong show';
+    fb.innerHTML = `❌ <strong>Kurang tepat.</strong> ${q.e}`;
+  }
+  
+  document.getElementById('q-score').textContent = state.quizScore;
+  document.getElementById('quiz-nav').style.display = 'flex';
+  saveState();
+}
+
+function nextQuiz(){
+  if(state.currentQuiz < state.quizQuestions.length-1){
+    state.currentQuiz++;
+    renderQuiz();
+  } else {
+    showPage('page-hasil');
+  }
+}
+
+// ============ RESULTS ============
+function updateResult(){
+  const score = state.totalScore;
+  document.getElementById('result-score').textContent = score;
+  document.getElementById('stat-quiz').textContent = state.quizScore;
+  document.getElementById('stat-activities').textContent = state.activitiesCompleted;
+  document.getElementById('stat-correct').textContent = state.correctAnswers;
+  
+  const elapsed = Math.floor((Date.now() - state.startTime)/1000);
+  const mins = Math.floor(elapsed/60);
+  const secs = elapsed%60;
+  document.getElementById('stat-time').textContent = `${mins}:${secs.toString().padStart(2,'0')}`;
+  
+  let emoji, badge, message;
+  if(score >= 150){
+    emoji = '🏆'; badge = 'Luar Biasa!';
+    message = 'Masya Allah, kamu luar biasa! Kamu sangat memahami Surah Al-A\'la. Teruslah istiqomah belajar Al-Qur\'an!';
+  } else if(score >= 100){
+    emoji = '🌟'; badge = 'Hebat!';
+    message = 'Alhamdulillah, kamu hebat! Teruslah belajar dan mengamalkan isi Surah Al-A\'la dalam kehidupan sehari-hari.';
+  } else if(score >= 50){
+    emoji = '💪'; badge = 'Bagus!';
+    message = 'Kamu sudah berusaha dengan baik! Coba ulangi materi yang masih sulit untuk hasil yang lebih baik.';
+  } else {
+    emoji = '🌱'; badge = 'Tetap Semangat!';
+    message = 'Jangan menyerah! Setiap usaha adalah langkah menuju kesuksesan. Ulangi belajar dari materi ya!';
+  }
+  
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-badge').textContent = badge;
+  document.getElementById('result-message').textContent = message;
+  
+  if(score > 0) showConfetti();
+}
+
+// ============ REFLECTION ============
+function selectEmoji(type, el){
+  const group = el.parentElement;
+  group.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  state.reflection[type] = el.dataset.value;
+  saveState();
+}
+
+function selectStar(n){
+  document.querySelectorAll('#star-rating .star-btn').forEach((b,i)=>{
+    if(i<n) b.classList.add('active');
+    else b.classList.remove('active');
+  });
+  state.reflection.rating = n;
+  saveState();
+}
+
+function saveReflection(){
+  state.reflection.difficult = document.getElementById('reflect-difficult').value;
+  state.reflection.future = document.getElementById('reflect-future').value;
+  saveState();
+  showModal('💾 Tersimpan!','Refleksimu sudah tersimpan. Terima kasih sudah berbagi!');
+}
+
+// ============ UTILITIES ============
+function showModal(title, message){
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-message').textContent = message;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+}
+
+function showConfetti(){
+  const colors = ['#F4B942','#0F8B6E','#3A86FF','#EC4899','#22C55E'];
+  for(let i=0;i<30;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.cssText = `
+      position:fixed;
+      left:${Math.random()*100}%;
+      top:-20px;
+      width:${8+Math.random()*8}px;
+      height:${8+Math.random()*8}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      pointer-events:none;
+      z-index:9999;
+      animation:confettiFall ${2+Math.random()*2}s linear forwards;
+    `;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 4000);
+  }
+  
+  // Add animation keyframes if not exists
+  if(!document.getElementById('confetti-style')){
+    const style = document.createElement('style');
+    style.id = 'confetti-style';
+    style.textContent = `
+      @keyframes confettiFall {
+        to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+}
+
+function resetAll(){
+  if(confirm('Yakin ingin mengulang dari awal? Semua progres akan direset.')){
+    localStorage.removeItem('mpi-alala-state');
+    state = {
+      totalScore:0,
+      quizScore:0,
+      activitiesCompleted:0,
+      correctAnswers:0,
+      startTime:Date.now(),
+      currentQuiz:0,
+      quizQuestions:[],
+      quizAnswered:false,
+      reflection:{},
+      matchingSelected:null,
+      matchedPairs:0
+    };
+    updateScoreDisplays();
+    showPage('page-cover');
+  }
+}
+
+// ============ INIT ============
+loadState();
+updateScoreDisplays();
+
+// Prevent double-tap zoom on mobile
+document.addEventListener('touchstart', e=>{
+  if(e.touches.length > 1) e.preventDefault();
+}, {passive:false});
+
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e=>{
+  const now = Date.now();
+  if(now - lastTouchEnd <= 300) e.preventDefault();
+  lastTouchEnd = now;
+}, false);
+</script>
+
+</body>
+</html>
